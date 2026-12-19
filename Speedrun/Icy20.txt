@@ -1,0 +1,390 @@
+?loc = Icy Ridge
+ Icy_Speedrun()
+
+func Icy_Speedrun()
+ ?loc.begin
+  equipR Rust
+  equipL Quest
+
+ :?enduse > 25
+  ?item.potion ! empty
+   activate P
+
+  :?item.GetCooldown(＂lollipop_wand＂) <= 0
+  ^& item.CanActivate()
+   equipR Lollipop
+   equipL Quest
+   activate R
+
+  :?loop % 2 = 1
+   ?item.GetCooldown(＂staff_fire＂) <= 0
+   ^& item.CanActivate() & armor > 6
+    equip Heretic
+    activate R
+
+   :?item.GetCooldown(＂staff_poison＂) <= 0
+   ^& item.CanActivate() & armor > 8
+    equip Paegan
+    activate R
+
+
+ :?loop = 0
+  ?foe.distance > 17
+   ?pos.x > 357
+    ?FireTalisman(true)
+     return
+
+    :?item.GetCooldown(＂quarterstaff＂) <= 0
+    ^& item.CanActivate()
+     equip Quarterstaff
+     activate R
+    :
+     equipR Mask
+     equipL Trisk
+
+   :?AetherTalisman(true)
+    return
+
+   :?item.GetCooldown(＂quarterstaff＂) <= 0
+   ^& item.CanActivate()
+    equip Quarterstaff
+    activate R
+   :
+    equipR Mask
+    equipL Trisk
+
+  :?foe.distance > 10
+   equipL Trisk
+   ?item.GetCooldown(＂dash＂) <= 0
+    equipR dash shiny
+   :?item.GetCooldown(＂bash＂) <= 0
+    equipR Bash
+
+  :?foe = phase
+   ?foe.debuffs.string ! ＂chill:6＂
+    equip summer25
+
+   :?hp ! maxhp
+    equipR Mask
+    equipL Vigor Sword dL
+
+   :
+    equipR Mask
+    equipL Fire Sword D
+    activate R
+    ?foe.debuffs.string = ＂ignition:10＂
+     activate cinderwisp
+
+  :?foe = boss
+   equipR Mask
+   equipL Fire Sword D
+
+  :
+   equipR Mask
+   equipL Agalloch
+   activate P
+
+ :?loop % 2 = 1
+  ?foe.distance > 17
+   ?pickup = ＂treasure＂ & pickup.distance < 6
+    ?item.GetCooldown(＂mind_stone＂) <= 0
+    ^& item.CanActivate()
+     equipL Mind stone
+     equipR Rust
+
+    :
+     equipR Rust
+
+   :?item.GetCooldown(＂quarterstaff＂) <= 0
+   ^& item.CanActivate()
+    equip Quarterstaff
+    activate R
+   :
+    equipL Trisk
+    ?pos.x > 357
+     ?FireTalisman(true)
+      return
+
+     :?foe.distance > 24
+      equipR Rust
+
+     :
+      equipR Fire Shield
+
+    :?AetherTalisman(true)
+     return
+
+    :?item.GetCooldown(＂lollipop_wand＂) <= 0
+    ^& item.CanActivate()
+     equipR Lollipop
+     activate R
+
+    :?foe.distance > 24
+     equipR Rust
+
+    :
+     equipR Fire Shield
+
+
+  :?foe.distance > 10
+   equipL Trisk
+   ?item.GetCooldown(＂dash＂) <= 0
+    equipR dash shiny
+   :?item.GetCooldown(＂bash＂) <= 0
+    equipR bash
+
+   :?foe.distance > 7
+    ?player.moveAddX < 15
+     ?foe = ＂Ice Pillar＂
+      smoothcast(［＂FireUsage＂］)
+
+     :?buffs.string = ＂inf_speed＂
+      smoothcast(［＂Stone Crossbow +21/21＂］)
+     :
+      smoothcast(［＂FireUsage＂］)
+
+
+    :?item.right = Trisk | item.left = Trisk
+     equip Shovel
+    :
+     equipR Hatchet
+     equipL Trisk
+
+  :?foe = Phase
+   ?HeavyUsage(＂bardiche＂,＂Polaris＂)
+    return
+   :?HeavyUsage(＂heavy_hammer＂,＂False Prophet＂)
+    return
+
+   :?debuffs.string = ＂yeti_chill＂
+    ?hp ! maxhp
+     equipR Pearl Jam
+     equipL Facelift
+    :
+     equip FireCrossbowUsage
+
+   :?hp ! maxhp
+    Moondialing(＂Facelift＂,＂Pearl Jam＂)
+   :
+    MoonJuggle(＂Fire Sword D -shiny＂,
+    ^＂Fire Sword D shiny＂)
+
+  :?foe = boss
+   ?hp ! maxhp
+    Moondialing(＂Facelift＂,＂Pearl Jam＂)
+   :
+    MoonJuggle(＂Fire Sword D -shiny＂,
+    ^＂Fire Sword D shiny＂)
+
+  :?BladeAt(3)
+   return
+
+  :?foe.buffs.string = ＂stability＂
+   ?encounter.eliteMod = ＂Stoic＂
+    ?item.GetCooldown(＂wand_stone＂) <= 0
+    ^& item.CanActivate()
+     equipR dash
+     equipL Gravity
+     activate L
+
+    ?FireCrossbowUsage < 4
+     equip FireCrossbowUsage
+    :
+     equip Die Dead Enough
+
+   :?encounter.eliteMod = ＂Blessed＂
+    equipR Nirvana
+    equipL Agalloch
+
+   :?encounter.eliteMod = ＂Plated＂
+    ?HeavyUsage(＂heavy_hammer＂,＂False Prophet＂)
+     return
+    :?foe = ＂Ice Pillar＂
+     MoonJuggle(＂Agalloch＂,＂Nirvana＂)
+    :
+     equip Die Dead Enough
+
+   :?foe = ＂Monarch＂
+    ?HeavyUsage(＂bardiche＂,＂Polaris＂)
+     return
+    :
+     MoonJuggle(＂Fire Sword D -shiny＂,
+     ^＂Fire Sword D shiny＂)
+
+   :?foe = ＂Ice Pillar＂
+    MoonJuggle(＂Agalloch＂,＂Nirvana＂)
+   :
+    equip Die Dead Enough
+
+  :?buffs.string = ＂inf_speed＂
+   activate voidweaver
+
+  :
+   equipR Nirvana
+   equipL Agalloch
+
+ :?foe.distance > 17
+  ?item.GetCooldown(＂quarterstaff＂) <= 0
+  ^& item.CanActivate()
+
+   ?buffs.string ! ＂inf_speed＂
+   ^& item.GetCooldown(＂staff_fire＂) <= 0
+   ^& item.CanActivate()
+    ?armor >= 6
+     ?screen.i ! 7
+      equip Heretic
+      activate R
+    :
+     equip Quarterstaff
+     activate R
+   :
+    equip Quarterstaff
+    activate R
+  :
+   equipL Trisk
+   ?pos.x > 357
+    ?FireTalisman(true)
+     return
+
+    :?foe.distance > 24
+     equipR Rust
+
+    :
+     equipR Fire Shield
+
+   :?AetherTalisman(true)
+    return
+
+   :?item.GetCooldown(＂lollipop_wand＂) <= 0
+   ^& item.CanActivate()
+    equipR Lollipop
+    activate R
+
+   :?foe.distance > 24
+    equipR Rust
+
+   :
+    equipR Fire Shield
+
+
+ :?foe.distance > DashDs
+  ?screen.i < 6
+   equipL Trisk
+   ?item.GetCooldown(＂dash＂) <= 0
+    equipR dash shiny
+   :?item.GetCooldown(＂bash＂) <= 0
+    equipR bash
+   :?foe.GetCount(22) < 3
+    smoothcast(［＂Stone Crossbow +21/21＂］)
+
+ :?foe = Phase
+  ?item.GetCooldown(＂staff_poison＂) <= 0
+  ^& item.CanActivate()
+   equip Paegan
+   activate R
+
+  :?IcyUsage < 6
+   equip summer25
+
+  :?FireCrossbowUsage < 1
+   equip FireCrossbowUsage
+
+  :?FireUsage < 1
+   equip FireUsage
+
+  :?item.GetCooldown(＂bash＂) <= 0
+   equipR Bash
+
+  :?HeavyUsage(＂heavy_hammer＂,＂False Prophet＂)
+   return
+
+  :?HeavyUsage(＂bardiche＂,＂Polaris＂)
+   return
+
+  :?item.GetCooldown(＂mask＂) <= 0
+  ^& item.CanActivate()
+   equipR Dystopia
+   activate R
+
+  :?foe.distance > 10
+   ?item.GetCooldown(＂dash＂) <= 0
+    equipR dash shiny
+
+  :?debuffs.string = ＂yeti_chill＂
+   ?hp ! maxhp
+    equipR Pearl Jam
+    equipL Facelift
+   :
+    equip FireCrossbowUsage
+
+  :?hp ! maxhp
+   Moondialing(＂Facelift＂,＂Pearl Jam＂)
+
+  :
+   MoonJuggle(＂Fire Sword D -shiny＂,
+   ^＂Fire Sword D shiny＂)
+   ?foe.debuffs.string = ＂ignition:10＂
+    activate cinderwisp
+
+ :?foe.distance > 7
+  ?player.moveAddX < 15
+   ?foe = ＂Ice Pillar＂
+    smoothcast(［＂FireUsage＂］)
+
+   :?buffs.string = ＂inf_speed＂
+    smoothcast(［＂Stone Crossbow +21/21＂］)
+   :
+    smoothcast(［＂FireUsage＂］)
+
+
+  :?item.right = Trisk | item.left = Trisk
+   equip Shovel
+  :
+   equipR Hatchet
+   equipL Trisk
+
+ :?foe = boss
+  MoonJuggle(＂Fire Sword D -shiny＂,
+  ^＂Fire Sword D shiny＂)
+
+ :?foe.buffs.string = ＂stability＂
+  ?encounter.eliteMod = ＂Stoic＂
+   ?item.GetCooldown(＂stone_wand＂) <= 0
+   ^& item.CanActivate()
+    equipR dash
+    equipL Gravity
+    activate L
+
+   :?FireCrossbowUsage < 4
+    equip FireCrossbowUsage
+   :
+    equip Die Dead Enough
+
+  :?encounter.eliteMod = ＂Blessed＂
+   equipR Nirvana
+   equipL Agalloch
+
+  :?encounter.eliteMod = ＂Plated＂
+   ?HeavyUsage(＂heavy_hammer＂,＂False Prophet＂)
+    return
+   :?foe = ＂Ice Pillar＂
+    MoonJuggle(＂Agalloch＂,＂Nirvana＂)
+   :
+    equip Die Dead Enough
+
+  :?foe = ＂Monarch＂
+   MoonJuggle(＂Fire Sword D -shiny＂,
+   ^＂Fire Sword D shiny＂)
+
+
+  :?foe = ＂Ice Pillar＂
+   MoonJuggle(＂Agalloch＂,＂Nirvana＂)
+  :
+   equip Die Dead Enough
+
+ :?buffs.string = ＂inf_speed＂ & screen.i ! 1
+  activate voidweaver
+ :
+  equipR Nirvana
+  equipL Agalloch
+
